@@ -73,7 +73,11 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Stripe
+<<<<<<< Updated upstream
     second: {fileID: 2100000, guid: 5730813a2b54f5645a6ac15110474edd, type: 2}
+=======
+    second: {fileID: 2100000, guid: b33e09a470a07bf489c5712d4b9bc7a6, type: 2}
+>>>>>>> Stashed changes
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -83,7 +87,11 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wheel1
+<<<<<<< Updated upstream
     second: {fileID: 2100000, guid: 5d4dc50f64629fe46bc692adc9e224b2, type: 2}
+=======
+    second: {fileID: 2100000, guid: 6e9e2000c5321a746bb09a7221f728ea, type: 2}
+>>>>>>> Stashed changes
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

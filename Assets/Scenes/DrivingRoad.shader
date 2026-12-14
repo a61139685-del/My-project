@@ -36,7 +36,15 @@ Shader "Driving/Three Lane Road"
                 Varyings output;
                 float3 positionWS = TransformObjectToWorld(positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(positionWS);
+<<<<<<< Updated upstream
                 output.positionXZ = positionWS.xz;
+=======
+                // Local axes keep the markings aligned when the road is moved or rotated.
+                float2 roadScale = float2(
+                    length(TransformObjectToWorldDir(float3(1, 0, 0), false)),
+                    length(TransformObjectToWorldDir(float3(0, 0, 1), false)));
+                output.positionXZ = positionOS.xz * roadScale;
+>>>>>>> Stashed changes
                 return output;
             }
 
