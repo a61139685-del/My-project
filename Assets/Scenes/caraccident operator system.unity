@@ -256,8 +256,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
-<<<<<<< Updated upstream
-=======
 --- !u!1 &84194326
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,7 +345,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 84194326}
   m_Mesh: {fileID: -2356839498367080463, guid: 8646505b8808ff74b9a014eba46bbe82, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &166304810
 GameObject:
   m_ObjectHideFlags: 0
@@ -457,8 +454,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &183606414
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,7 +543,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 183606414}
   m_Mesh: {fileID: -7426482797540670978, guid: 8646505b8808ff74b9a014eba46bbe82, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &185051293
 GameObject:
   m_ObjectHideFlags: 0
@@ -847,8 +841,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2054478206}
   m_SourcePrefab: {fileID: 100100000, guid: e696d046bfe6fa243ac422aa5d479748, type: 3}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &888492126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,7 +1016,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 944601826}
   m_Mesh: {fileID: 1712755729169388747, guid: 8988655934de7444599c7045f9a5f6d1, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &1203438732
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,8 +1048,6 @@ Transform:
   - {fileID: 2054478202}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1204071486
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,7 +1134,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1204071486}
   m_Mesh: {fileID: -3511433505984517078, guid: 8988655934de7444599c7045f9a5f6d1, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &1225257065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1295,8 +1283,6 @@ MonoBehaviour:
   walkingSpeed: 1.4
   warningDistance: 20
   hitBoxSize: {x: 1.15, y: 1.68, z: 0.55}
-<<<<<<< Updated upstream
-=======
   driver: {fileID: 0}
   walkers: {fileID: 0}
   warning: {fileID: 0}
@@ -1606,7 +1592,6 @@ Transform:
   - {fileID: 2038718459}
   m_Father: {fileID: 2054478202}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
->>>>>>> Stashed changes
 --- !u!1 &1614393706
 GameObject:
   m_ObjectHideFlags: 0
@@ -1686,8 +1671,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1676509930
 GameObject:
   m_ObjectHideFlags: 0
@@ -1774,7 +1757,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1676509930}
   m_Mesh: {fileID: -5921740655818288893, guid: 8988655934de7444599c7045f9a5f6d1, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &1894595942
 GameObject:
   m_ObjectHideFlags: 0
@@ -1883,18 +1865,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
---- !u!1 &2054478201 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5800387833044690078, guid: e696d046bfe6fa243ac422aa5d479748, type: 3}
-  m_PrefabInstance: {fileID: 873501978}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &2054478202 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7095352429058614108, guid: e696d046bfe6fa243ac422aa5d479748, type: 3}
-  m_PrefabInstance: {fileID: 873501978}
-  m_PrefabAsset: {fileID: 0}
-=======
 --- !u!1 &1896831322
 GameObject:
   m_ObjectHideFlags: 0
@@ -2240,7 +2210,6 @@ Transform:
   - {fileID: 11506700}
   m_Father: {fileID: 1203438733}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
->>>>>>> Stashed changes
 --- !u!54 &2054478204
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2298,11 +2267,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2054478201}
   m_Enabled: 1
   m_EditorHideFlags: 0
-<<<<<<< Updated upstream
-  m_Script: {fileID: 11500000, guid: 813224973bd96134ba14a8b1324877dd, type: 3}
-=======
   m_Script: {fileID: 11500000, guid: 5a5c8e68ed3e1124ca86b71cbe0087fa, type: 3}
->>>>>>> Stashed changes
   m_Name: 
   m_EditorClassIdentifier: 
   localForward: {x: -1, y: 0, z: 0}
@@ -2316,8 +2281,6 @@ MonoBehaviour:
   endingAcceleration: 2
   crossing: {fileID: 1282161641}
   warningText: {fileID: 2069360019}
-<<<<<<< Updated upstream
-=======
   car: {fileID: 0}
   carCollider: {fileID: 0}
   roadCenter: {x: 0, y: 0, z: 0}
@@ -2340,7 +2303,6 @@ MonoBehaviour:
   visualSteering: 0
   <DrivingElapsed>k__BackingField: 0
   <HasCrashed>k__BackingField: 0
->>>>>>> Stashed changes
 --- !u!1 &2069360017
 GameObject:
   m_ObjectHideFlags: 0
@@ -2477,8 +2439,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2069360017}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
-=======
 --- !u!1 &2105825956
 GameObject:
   m_ObjectHideFlags: 0
@@ -2565,7 +2525,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2105825956}
   m_Mesh: {fileID: 7367248497268622940, guid: 8988655934de7444599c7045f9a5f6d1, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &2131441142
 GameObject:
   m_ObjectHideFlags: 0

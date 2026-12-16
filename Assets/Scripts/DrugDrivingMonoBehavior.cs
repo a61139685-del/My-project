@@ -22,33 +22,24 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
     [SerializeField] private Vector3 localForward = Vector3.forward;
     [SerializeField, Min(0.1f)] private float laneWidth = 3.5f;
     [SerializeField, Min(0.1f)] private float cruiseSpeed = 14f;
-<<<<<<< Updated upstream
-=======
     [SerializeField, Range(0f, 1f)] private float surgeMultiplier = 1f;
->>>>>>> Stashed changes
     [SerializeField, Min(0.1f)] private float driveAcceleration = 4f;
     [SerializeField, Min(0.1f)] private float brakeAcceleration = 9f;
     [SerializeField, Min(0.1f)] private float laneChangeSpeed = 5f;
     [SerializeField, Min(0.1f)] private float laneChangeAcceleration = 14f;
 
-<<<<<<< Updated upstream
-=======
     [Header("Automatic Turns")]
     [SerializeField] private DrivingLoopRoute loopRoute;
     [SerializeField] private CityDrivingRoute cityRoute;
 
->>>>>>> Stashed changes
     [Header("Ending")]
     [SerializeField, Range(-1, 1)] private int endingLane;
     [SerializeField, Min(0.15f)] private float endingAcceleration = 2f;
     [SerializeField] private PedestrianMonobehavior crossing;
     [SerializeField] private TMP_Text warningText;
-<<<<<<< Updated upstream
-=======
     [SerializeField] private DrivingWarningOverlay warningOverlay;
     [SerializeField] private bool preferSceneCrossing;
     [SerializeField, Min(0.15f)] private float maxSceneCrossingAcceleration = 4.5f;
->>>>>>> Stashed changes
 
     private readonly Queue<(int direction, double executeAt)> laneInputs = new();
 
@@ -58,8 +49,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
     private Vector3 roadForward;
     private Vector3 roadRight;
     private int targetLane;
-<<<<<<< Updated upstream
-=======
     private bool followsLoop;
     private IDrivingPath activePath;
     private int pendingCityTurn;
@@ -71,7 +60,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
     private double routeEndingStartTime;
     private float previousRouteStep;
     private Quaternion meshHeading;
->>>>>>> Stashed changes
     private double brakePressedAt;
     private double nextSurgeAt;
     private double surgeEndsAt;
@@ -107,8 +95,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         roadForward = Vector3.ProjectOnPlane(
             transform.TransformDirection(localForward), Vector3.up).normalized;
         roadRight = Vector3.Cross(Vector3.up, roadForward);
-<<<<<<< Updated upstream
-=======
         activePath = cityRoute != null &&
             cityRoute.Begin(car.position, roadForward, GetComponentInChildren<Camera>())
             ? cityRoute
@@ -121,7 +107,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
             previousRouteStep = Time.fixedDeltaTime;
             meshHeading = Quaternion.Inverse(Quaternion.LookRotation(localForward, Vector3.up));
         }
->>>>>>> Stashed changes
 
         DrivingElapsed = 0d;
         HasCrashed = false;
@@ -169,12 +154,9 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
 
     private void Update()
     {
-<<<<<<< Updated upstream
-=======
         if (warningOverlay != null)
             warningOverlay.Present(!HasCrashed && (slowMotion || IsCrossingDanger()));
 
->>>>>>> Stashed changes
         if (slowMotion && warningText != null)
         {
             double blinkTime = Time.unscaledTimeAsDouble - warningStartedAt;
@@ -203,10 +185,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
 
         if (direction != 0)
         {
-<<<<<<< Updated upstream
-            double delay = DrivingElapsed >= ImpairmentTime ? SteeringDelay : 0d;
-            laneInputs.Enqueue((direction, Time.timeAsDouble + delay));
-=======
             if (cityRoute != null && ReferenceEquals(activePath, cityRoute) && cityRoute.CanChooseTurn(routeDistance))
             {
                 pendingCityTurn = direction;
@@ -217,7 +195,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
                 double delay = DrivingElapsed >= ImpairmentTime ? SteeringDelay : 0d;
                 laneInputs.Enqueue((direction, Time.timeAsDouble + delay));
             }
->>>>>>> Stashed changes
         }
 
         if (!brakeHeld)
@@ -235,8 +212,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
 
         Vector3 velocity = car.linearVelocity;
         float forwardSpeed = Vector3.Dot(velocity, roadForward);
-<<<<<<< Updated upstream
-=======
         if (followsLoop)
         {
             float previousDistance = routeDistance;
@@ -255,7 +230,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
             roadRight = Vector3.Cross(Vector3.up, roadForward);
         }
 
->>>>>>> Stashed changes
         if (!ending && DrivingElapsed >= EndingTime - 0.0001d)
             BeginEnding(forwardSpeed, step);
 
@@ -267,26 +241,17 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         }
 
         float forwardAcceleration = ending
-<<<<<<< Updated upstream
-            ? GetEndingAcceleration(forwardSpeed, step)
-=======
             ? (followsLoop ? endingAcceleration : GetEndingAcceleration(forwardSpeed, step))
->>>>>>> Stashed changes
             : DrivingAcceleration(forwardSpeed, step);
 
         float lateralPosition = Vector3.Dot(car.position - roadCenter, roadRight);
         float lateralSpeed = Vector3.Dot(velocity, roadRight);
-<<<<<<< Updated upstream
-        float laneError = targetLane * laneWidth - lateralPosition;
-        visualSteering = Mathf.Clamp(laneError / (laneWidth * 0.65f), -1f, 1f);
-=======
         float laneAllowance = followsLoop ? activePath.StraightAllowance(routeDistance, out _) : 1f;
         float laneError = targetLane * laneWidth * laneAllowance - lateralPosition;
         float cornerSteering = followsLoop
             ? Vector3.SignedAngle(roadForward, activePath.ForwardAt(routeDistance + 1.5f), Vector3.up) / 35f
             : 0f;
         visualSteering = Mathf.Clamp(laneError / (laneWidth * 0.65f) + cornerSteering, -1f, 1f);
->>>>>>> Stashed changes
         float stoppingSpeed = Mathf.Sqrt(2f * laneChangeAcceleration * Mathf.Abs(laneError));
         float lateralSpeedLimit = Mathf.Min(laneChangeSpeed, stoppingSpeed);
         float desiredLateralSpeed = Mathf.Clamp(laneError * 3f, -lateralSpeedLimit, lateralSpeedLimit);
@@ -294,10 +259,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
             (desiredLateralSpeed - lateralSpeed) / step,
             -laneChangeAcceleration, laneChangeAcceleration);
 
-<<<<<<< Updated upstream
-        Vector3 acceleration =
-            roadForward * forwardAcceleration + roadRight * lateralAcceleration;
-=======
         Vector3 acceleration = roadForward * forwardAcceleration + roadRight * lateralAcceleration;
         if (followsLoop)
         {
@@ -318,7 +279,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
                 StartSlowMotion();
         }
 
->>>>>>> Stashed changes
 
         car.AddForce(car.mass * acceleration, ForceMode.Force);
         DrivingElapsed += step;
@@ -329,8 +289,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         cockpit?.UpdateSteering(HasCrashed ? 0f : visualSteering, Time.deltaTime);
     }
 
-<<<<<<< Updated upstream
-=======
     private bool IsCrossingDanger()
     {
         if (cityRoute == null || !ReferenceEquals(activePath, cityRoute))
@@ -349,16 +307,11 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
             Mathf.Abs(Vector3.Dot(transform.TransformVector(Vector3.forward * halfSize.z), axis));
     }
 
->>>>>>> Stashed changes
     private float DrivingAcceleration(float forwardSpeed, float step)
     {
         if (DrivingElapsed >= nextSurgeAt)
         {
-<<<<<<< Updated upstream
-            surgeSpeed = Random.Range(3f, 7f);
-=======
             surgeSpeed = Random.Range(3f, 7f) * surgeMultiplier;
->>>>>>> Stashed changes
             surgeEndsAt = DrivingElapsed + Random.Range(1f, 2f);
             nextSurgeAt = surgeEndsAt + Random.Range(1.5f, 4f);
         }
@@ -373,12 +326,9 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         else if (DrivingElapsed < surgeEndsAt)
             desiredSpeed += surgeSpeed;
 
-<<<<<<< Updated upstream
-=======
         if (followsLoop)
             desiredSpeed = Mathf.Min(desiredSpeed, activePath.SpeedLimit(routeDistance, brakeAcceleration));
 
->>>>>>> Stashed changes
         return Mathf.Clamp(
             (desiredSpeed - forwardSpeed) / step,
             -brakeAcceleration, driveAcceleration);
@@ -396,17 +346,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         float remaining = (float)(ImpactTime - DrivingElapsed);
         float distance = Mathf.Max(0f, forwardSpeed) * remaining
             + 0.5f * endingAcceleration * remaining * (remaining + step);
-<<<<<<< Updated upstream
-        impactPosition = car.position + roadForward * distance;
-
-        Vector3 halfSize = carCollider.size * 0.5f;
-        float frontOffset =
-            Vector3.Dot(transform.TransformVector(carCollider.center), roadForward) +
-            Mathf.Abs(Vector3.Dot(transform.TransformVector(Vector3.right * halfSize.x), roadForward)) +
-            Mathf.Abs(Vector3.Dot(transform.TransformVector(Vector3.forward * halfSize.z), roadForward));
-        float lateralPosition = Vector3.Dot(car.position - roadCenter, roadRight);
-        Vector3 crossingCenter = impactPosition + roadForward * (frontOffset + crossing.HitBoxHalfDepth)
-=======
         Vector3 contactHeading = followsLoop ? transform.TransformDirection(localForward).normalized : roadForward;
         float frontOffset = Vector3.Dot(transform.TransformVector(carCollider.center), contactHeading)
             + ColliderRadiusAlong(contactHeading);
@@ -444,7 +383,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         impactPosition = car.position + roadForward * distance;
         float lateralPosition = Vector3.Dot(car.position - roadCenter, roadRight);
         Vector3 crossingCenter = impactPosition + roadForward * contactOffset
->>>>>>> Stashed changes
             - roadRight * lateralPosition;
 
         (warningTrigger, pedestrianCollider) = crossing.Prepare(
@@ -463,18 +401,11 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
         float remaining = Mathf.Max(step, (float)(ImpactTime - DrivingElapsed));
 
         // 依剩餘距離和物理步長估算抵達碰撞點所需的加速度。
-<<<<<<< Updated upstream
-        float acceleration = 2f * (distance - forwardSpeed * remaining)
-            / (remaining * (remaining + step));
-=======
         float acceleration = GetRequiredAcceleration(distance, forwardSpeed, remaining, step);
->>>>>>> Stashed changes
 
         return Mathf.Clamp(acceleration, 0.15f, driveAcceleration + endingAcceleration);
     }
 
-<<<<<<< Updated upstream
-=======
     private static float GetRequiredAcceleration(float distance, float speed, float remaining, float step)
         => 2f * (distance - speed * remaining) / (remaining * (remaining + step));
 
@@ -489,17 +420,12 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
             0.5f * routeEndingAcceleration * time * time + speedAtImpact * (nextTime - time);
     }
 
->>>>>>> Stashed changes
     private void OnTriggerEnter(Collider other) => TryStartSlowMotion(other);
 
     private void OnTriggerStay(Collider other) => TryStartSlowMotion(other);
 
     private void TryStartSlowMotion(Collider other)
     {
-<<<<<<< Updated upstream
-        if (!isActiveAndEnabled || !ending || HasCrashed ||
-            slowMotion || other != warningTrigger || Time.timeScale <= 0f)
-=======
         if (!followsLoop && other == warningTrigger)
             StartSlowMotion();
     }
@@ -507,7 +433,6 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
     private void StartSlowMotion()
     {
         if (!isActiveAndEnabled || !ending || HasCrashed || slowMotion || Time.timeScale <= 0f)
->>>>>>> Stashed changes
             return;
 
         previousTimeScale = Time.timeScale;
@@ -554,11 +479,8 @@ public sealed class DrugDrivingMonoBehavior : MonoBehaviour
 
         if (warningText != null)
             warningText.enabled = false;
-<<<<<<< Updated upstream
-=======
 
         if (warningOverlay != null)
             warningOverlay.Present(false);
->>>>>>> Stashed changes
     }
 }

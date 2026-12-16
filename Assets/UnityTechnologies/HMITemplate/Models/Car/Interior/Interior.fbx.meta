@@ -23,11 +23,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: interior_screenGlass
-<<<<<<< Updated upstream
-    second: {fileID: 2100000, guid: e6d2cc9bc7c2ce04da5e89eb43ed96a9, type: 2}
-=======
     second: {fileID: 2100000, guid: 236b1ef93014b154fa03c92d5acc012e, type: 2}
->>>>>>> Stashed changes
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
