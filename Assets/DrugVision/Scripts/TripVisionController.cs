@@ -1,3 +1,6 @@
+using UnityEngine.Rendering;
+using UnityEngine.InputSystem;
+using WakeUpEffect;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -8,11 +11,34 @@ public class TripVisionController : MonoBehaviour
     [SerializeField] private DrugDrivingMonoBehavior driver;
     public Material psychedelicMaterial;
 
-    [Header("Auto Schedule")]
-    public bool autoSchedule = true;
+    [Header("Blink")]
+    [HideInInspector]
+    public bool autoSchedule = false;
     [Min(0f)] public float firstTripDelay = 15f;
-    [Min(0.01f)] public float modeInterval = 5f;
-    public bool loop = true;
+    [HideInInspector] public float modeInterval = 5f;
+    [HideInInspector] public bool loop = true;
+
+    [Header("Camera Shake")]
+    [Min(0f)] public float shakeStartTime = 15f;
+    [Tooltip("Seconds since Shake Start Time, intensity from 0 to 1")]
+    public AnimationCurve shakeIntensityCurve = new AnimationCurve(
+        new Keyframe(0, 0), new Keyframe(10, .15f, .02f, .02f),
+        new Keyframe(20, .45f, .035f, .035f), new Keyframe(30, .85f, .035f, .035f),
+        new Keyframe(35, 1));
+    [Min(0)] public float maximumShakeAmplitude = 2.5f;
+    [Min(0)] public float shakeFrequency = 2f;
+    [Min(0)] public float positionAmplitude = .025f;
+    [Min(0)] public float rotationAmplitude = 12f;
+    [Min(0)] public float rollFrequency = .8f;
+
+    private WakeUpBlink blink;
+    private Camera drivingCamera;
+    private Vector3 savedPosition;
+    private Quaternion savedRotation;
+    private bool offsetApplied;
+    private float lastElapsed;
+    private int previousMode;
+    private readonly System.Random modeRandom = new System.Random();
 
     [Header("Ghost Settings")]
     [HideInInspector] public float ghostStartDelay = 10f;
@@ -52,7 +78,6 @@ public class TripVisionController : MonoBehaviour
     // 2 = Liquid Melt
     // 3 = Double Vision
     private int currentMode;
-    private int currentSlot = -1;
     private int segments;
     private Material runtimeMaterial;
     private readonly System.Random segmentRandom = new System.Random();
@@ -68,12 +93,19 @@ public class TripVisionController : MonoBehaviour
             return;
         }
 
+        drivingCamera = GetComponent<Camera>();
+        blink = GetComponent<WakeUpBlink>();
+        RenderPipelineManager.beginCameraRendering += ApplyShake;
+        RenderPipelineManager.endCameraRendering += RestoreCamera;
         runtimeMaterial = new Material(psychedelicMaterial) { hideFlags = HideFlags.HideAndDontSave };
         ResetTimeline();
     }
 
     private void OnDisable()
     {
+        RenderPipelineManager.beginCameraRendering -= ApplyShake;
+        RenderPipelineManager.endCameraRendering -= RestoreCamera;
+        ResetTimeline();
         if (runtimeMaterial != null)
             Destroy(runtimeMaterial);
         runtimeMaterial = null;
@@ -81,43 +113,96 @@ public class TripVisionController : MonoBehaviour
 
     public void ResetTimeline()
     {
-        currentSlot = -1;
-        currentMode = 0;
+        CancelBlink();
+        RestoreCamera(default, drivingCamera);
+        previousMode = currentMode = 0;
+        lastElapsed = 0f;
+    }
+
+    private bool CanBlink => isActiveAndEnabled && runtimeMaterial && driver &&
+        driver.isActiveAndEnabled && !driver.HasCrashed && blink && blink.isActiveAndEnabled;
+
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
+            TriggerBlink();
+    }
+
+    public void TriggerBlink()
+    {
+        if (!CanBlink || WakeUpBlink.Current) return;
+        if (driver.DrivingElapsed < firstTripDelay)
+            blink.PlayShortBlink(null);
+        else
+            blink.PlayShortBlink(SwitchVision);
+    }
+
+    private void CancelBlink()
+    {
+        if (blink && blink.IsShortBlink) blink.Stop();
+    }
+
+    private void SwitchVision()
+    {
+        if (!CanBlink || driver.DrivingElapsed < firstTripDelay) return;
+        if (currentMode != 0)
+        {
+            currentMode = 0;
+            return;
+        }
+
+        // Uniformly sample the remaining modes by skipping the previous index.
+        int choice = modeRandom.Next(1, previousMode == 0 ? 4 : 3);
+        if (previousMode != 0 && choice >= previousMode) choice++;
+        previousMode = currentMode = choice;
+        if (currentMode == 1)
+        {
+            int min = Mathf.Max(1, minSegments);
+            segments = segmentRandom.Next(min, Mathf.Max(min, maxSegments) + 1);
+        }
     }
 
     private void LateUpdate()
     {
-        if (runtimeMaterial == null || driver == null || !driver.isActiveAndEnabled)
-            return;
-
-        // Keep the last rendered mode and its animation phase at impact.
-        if (driver.HasCrashed)
-            return;
-
-        double elapsed = driver.DrivingElapsed;
-        if (!autoSchedule || elapsed < firstTripDelay)
+        if (!runtimeMaterial || !driver || !driver.isActiveAndEnabled || driver.HasCrashed)
         {
-            ResetTimeline();
+            CancelBlink();
             return;
         }
+        float elapsed = (float)driver.DrivingElapsed;
+        if (elapsed < lastElapsed) ResetTimeline();
+        lastElapsed = elapsed;
+        if (currentMode != 0) ApplyVisuals(elapsed);
+    }
 
-        int slot = (int)((elapsed - firstTripDelay) / Mathf.Max(0.01f, modeInterval));
-        if (!loop)
-            slot = Mathf.Min(slot, 2);
+    internal float ShakeIntensity => !driver || !driver.isActiveAndEnabled || driver.HasCrashed ||
+        driver.DrivingElapsed <= shakeStartTime ? 0f :
+        Mathf.Clamp01(shakeIntensityCurve.Evaluate((float)driver.DrivingElapsed - shakeStartTime));
 
-        if (slot != currentSlot)
-        {
-            currentSlot = slot;
-            currentMode = slot % 3 + 1;
-            if (currentMode == 1)
-            {
-                // Keep the driving system's UnityEngine.Random sequence untouched.
-                int min = Mathf.Max(1, minSegments);
-                segments = segmentRandom.Next(min, Mathf.Max(min, maxSegments) + 1);
-            }
-        }
+    // Apply the original sway only during rendering, relative to the cockpit pose.
+    private void ApplyShake(ScriptableRenderContext context, Camera camera)
+    {
+        if (camera != drivingCamera || offsetApplied) return;
+        float amount = ShakeIntensity;
+        if (amount <= 0f) return;
+        float t = (float)driver.DrivingElapsed;
+        float phase = t * shakeFrequency;
+        float sway = Mathf.Sin(phase);
+        transform.GetLocalPositionAndRotation(out savedPosition, out savedRotation);
+        offsetApplied = true;
+        transform.SetLocalPositionAndRotation(
+            savedPosition + Vector3.up * (sway * positionAmplitude * amount),
+            savedRotation * Quaternion.Euler(
+                Mathf.Sin(phase * .7f) * maximumShakeAmplitude * .5f * amount,
+                sway * maximumShakeAmplitude * amount,
+                Mathf.Sin(t * rollFrequency) * rotationAmplitude * amount));
+    }
 
-        ApplyVisuals((float)elapsed);
+    private void RestoreCamera(ScriptableRenderContext context, Camera camera)
+    {
+        if (!offsetApplied || camera != drivingCamera) return;
+        transform.SetLocalPositionAndRotation(savedPosition, savedRotation);
+        offsetApplied = false;
     }
 
     private void ApplyVisuals(float t)
