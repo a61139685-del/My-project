@@ -1,11 +1,16 @@
 fileFormatVersion: 2
 guid: 2e498d1c8094910479dc3e1b768306a4
 timeCreated: 1484171803
+<<<<<<< Updated upstream
 licenseType: Store
+=======
+licenseType: Pro
+>>>>>>> Stashed changes
 NativeFormatImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+<<<<<<< Updated upstream
 AssetOrigin:
   serializedVersion: 1
   productId: 201095
@@ -14,3 +19,5 @@ AssetOrigin:
   assetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF -
     Fallback.asset
   uploadId: 949372
+=======
+>>>>>>> Stashed changes

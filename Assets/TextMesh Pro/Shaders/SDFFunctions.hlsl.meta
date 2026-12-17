@@ -8,6 +8,7 @@ ShaderImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+<<<<<<< Updated upstream
 AssetOrigin:
   serializedVersion: 1
   productId: 201095
@@ -15,3 +16,5 @@ AssetOrigin:
   packageVersion: 1.4.1
   assetPath: Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl
   uploadId: 949372
+=======
+>>>>>>> Stashed changes

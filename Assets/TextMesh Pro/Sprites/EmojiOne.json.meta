@@ -1,11 +1,16 @@
 fileFormatVersion: 2
 guid: 8f05276190cf498a8153f6cbe761d4e6
 timeCreated: 1480316860
+<<<<<<< Updated upstream
 licenseType: Store
+=======
+licenseType: Pro
+>>>>>>> Stashed changes
 TextScriptImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+<<<<<<< Updated upstream
 AssetOrigin:
   serializedVersion: 1
   productId: 201095
@@ -13,3 +18,5 @@ AssetOrigin:
   packageVersion: 1.4.1
   assetPath: Assets/TextMesh Pro/Sprites/EmojiOne.json
   uploadId: 949372
+=======
+>>>>>>> Stashed changes

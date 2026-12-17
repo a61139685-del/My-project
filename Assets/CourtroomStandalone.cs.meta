@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 7a830a51c5dc0e5438c71979d44b79a9
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - chineseFont: {fileID: 12800000, guid: b14bda76079b04044bc90d0dc79a255b, type: 3}
+  - judgeModel: {instanceID: 0}
+  - lawyerModel: {instanceID: 0}
+  - woodMaterial: {instanceID: 0}
+  - floorMaterial: {instanceID: 0}
+  - familyStatementClip: {fileID: 32900000, guid: 63c0279e5e75ab14f94a2dee01e5f361, type: 3}
+  - trialCamera: {instanceID: 0}
+  - judge: {instanceID: 0}
+  - lawyer: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

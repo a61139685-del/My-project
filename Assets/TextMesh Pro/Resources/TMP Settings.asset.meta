@@ -1,11 +1,16 @@
 fileFormatVersion: 2
 guid: 3f5b5dff67a942289a9defa416b206f3
 timeCreated: 1436653997
+<<<<<<< Updated upstream
 licenseType: Store
+=======
+licenseType: Pro
+>>>>>>> Stashed changes
 NativeFormatImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+<<<<<<< Updated upstream
 AssetOrigin:
   serializedVersion: 1
   productId: 201095
@@ -13,3 +18,5 @@ AssetOrigin:
   packageVersion: 1.4.1
   assetPath: Assets/TextMesh Pro/Resources/TMP Settings.asset
   uploadId: 949372
+=======
+>>>>>>> Stashed changes

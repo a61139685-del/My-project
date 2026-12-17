@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: a0189050577714e4a81db5536e8da23d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - clip: {fileID: 32900000, guid: 63c0279e5e75ab14f94a2dee01e5f361, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
